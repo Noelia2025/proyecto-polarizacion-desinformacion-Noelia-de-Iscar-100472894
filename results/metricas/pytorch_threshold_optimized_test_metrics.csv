@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,hidden_dims,dropout,threshold
+PyTorch MLP threshold optimized,sentence-transformers/all-mpnet-base-v2,test,0.8762645914396887,0.8666930460794559,0.8705421842650103,0.8685130972062854,0.8765875703660805,"[512, 128]",0.3,0.6199999999999998

@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted
+Linear SVM,Word2Vec,test,0.77431906614786,0.7615337043908472,0.7736154244306419,0.7650674568150296,0.7768587236117741

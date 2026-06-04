@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,hidden_dims,dropout,epochs
+PyTorch MLP final train+val,sentence-transformers/all-mpnet-base-v2,test,0.8723735408560311,0.862140127388535,0.8678571428571429,0.8647542035682197,0.8728731695306418,"[512, 128]",0.3,23

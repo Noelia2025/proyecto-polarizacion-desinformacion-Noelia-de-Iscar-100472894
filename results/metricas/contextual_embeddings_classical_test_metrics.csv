@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,C
+Logistic Regression C=0.25,sentence-transformers/all-mpnet-base-v2,test,0.8124513618677043,0.8009524138339219,0.8158255693581781,0.8051953770504383,0.814704228121452,0.25

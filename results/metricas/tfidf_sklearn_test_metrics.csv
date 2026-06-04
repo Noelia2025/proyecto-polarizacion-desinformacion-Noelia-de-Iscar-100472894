@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted
+Linear SVM,TF-IDF,test,0.8428015564202335,0.8310382165605096,0.8362642339544514,0.8334167629315877,0.8434169527145711

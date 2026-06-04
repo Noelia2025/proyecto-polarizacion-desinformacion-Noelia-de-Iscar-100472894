@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,epochs,learning_rate,max_length,class_weighted_loss
+DistilBERT fine-tuning weighted loss,distilbert-base-uncased,test,0.863035019455253,0.8535044930059993,0.8540954968944099,0.8537975403647046,0.8630922174681975,3,2e-05,96,True

@@ -1,0 +1,17 @@
+numpy
+pandas
+matplotlib
+scikit-learn
+scipy
+gensim
+torch
+torchvision
+torchaudio
+sentence-transformers
+transformers
+datasets
+accelerate
+evaluate
+tabulate
+jupyter
+ipykernel

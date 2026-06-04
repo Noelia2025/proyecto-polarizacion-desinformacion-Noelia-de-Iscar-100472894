@@ -1,0 +1,5 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,hidden_dims,dropout,threshold,epochs,C
+PyTorch MLP threshold optimized,sentence-transformers/all-mpnet-base-v2,test,0.8762645914396887,0.8666930460794559,0.8705421842650103,0.8685130972062854,0.8765875703660805,"[512, 128]",0.3,0.6199999999999998,,
+PyTorch MLP final train+val,sentence-transformers/all-mpnet-base-v2,test,0.8723735408560311,0.862140127388535,0.8678571428571429,0.8647542035682197,0.8728731695306418,"[512, 128]",0.3,,23.0,
+PyTorch MLP,sentence-transformers/all-mpnet-base-v2,test,0.8708171206225681,0.8598234106708682,0.8699792960662527,0.8640346851463742,0.8717151434382314,"[512, 128]",0.3,,,
+Logistic Regression C=0.25,sentence-transformers/all-mpnet-base-v2,test,0.8124513618677043,0.8009524138339219,0.8158255693581781,0.8051953770504383,0.814704228121452,,,,,0.25

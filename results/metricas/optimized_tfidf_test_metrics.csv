@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted
+Optimized Linear SVM,Word + Char TF-IDF,test,0.8793774319066148,0.8704718675538949,0.8726061076604554,0.8715083726802317,0.8795506501914724

@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,epochs,learning_rate,max_length,threshold
+DistilBERT fine-tuning threshold optimized,distilbert-base-uncased,test,0.8614785992217899,0.8561120702095704,0.8448628364389235,0.8497514359435187,0.8603679486606165,3,2e-05,96,0.6299999999999997
