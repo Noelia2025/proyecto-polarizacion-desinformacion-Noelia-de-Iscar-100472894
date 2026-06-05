@@ -1,0 +1,2 @@
+model,representation,split,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,C
+Interpretable Logistic Regression,Polarization and controversy features,test,0.7050583657587549,0.6923559482983423,0.7023550724637682,0.6942130183384914,0.708778051030994,0.05

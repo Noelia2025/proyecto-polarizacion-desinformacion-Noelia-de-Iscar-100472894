@@ -91,7 +91,6 @@ Existe cierto desbalance entre clases, aunque no es extremo. Por este motivo, en
 | `ebola-essien` | 14 |
 
 ---
-
 ## 3. Estructura del proyecto
 
 ```text
@@ -99,9 +98,7 @@ proyecto-polarizacion-desinformacion/
 ├── data/
 │   ├── raw/
 │   │   ├── PHEME_veracity.tar.bz2
-│   │   ├── convert_veracity_annotations.py
-│   │   └── PHEME_veracity/
-│   │       └── all-rnr-annotated-threads/
+│   │   └── convert_veracity_annotations.py
 │   └── processed/
 │       ├── pheme_source_tweets.csv
 │       ├── pheme_source_tweets_clean.csv
@@ -112,7 +109,8 @@ proyecto-polarizacion-desinformacion/
 │   ├── 03_word2vec.ipynb
 │   ├── 04_pytorch_nn.ipynb
 │   ├── 05_transformer_finetuning.ipynb
-│   └── 06_resultados_finales.ipynb
+│   ├── 06_resultados_finales.ipynb
+│   └── 07_extension_polarizacion.ipynb
 ├── src/
 │   └── data_loader.py
 ├── results/
@@ -122,7 +120,7 @@ proyecto-polarizacion-desinformacion/
 ├── modelos/
 ├── README.md
 ├── requerimientos.txt
-└── .gitignore
+└── .gitignoregitignore
 ```
 
 ---
@@ -579,27 +577,105 @@ Desde esta perspectiva, la detección automática de rumores puede considerarse 
 
 ---
 
-## 14. Conclusiones
+## 14. Trabajo de extensión: índice de controversia y polarización conversacional
+
+Como extensión del proyecto básico, se ha desarrollado un análisis interpretable orientado a estudiar señales lingüísticas y conversacionales asociadas a la desinformación y a posibles dinámicas de polarización informativa.
+
+El objetivo de esta extensión no es únicamente mejorar la clasificación de rumores, sino construir una aproximación explicable que permita analizar si los contenidos rumorológicos presentan patrones diferenciados en términos de incertidumbre, urgencia, carga emocional, confrontación e interacción.
+
+Para ello se ha creado un índice propio denominado **Controversy / Polarization Score**, construido a partir de distintas familias de variables:
+
+- Señales de incertidumbre: términos como `unconfirmed`, `alleged`, `claim`, `reports`, `unknown`.
+- Señales de urgencia informativa: términos como `breaking`, `urgent`, `alert`, `live`, `update`.
+- Señales emocionales o violentas: términos como `attack`, `dead`, `killed`, `shooting`, `hostage`, `terror`.
+- Señales confrontativas: términos como `fake`, `hoax`, `lie`, `propaganda`, `blame`, `hate`.
+- Señales de identidad colectiva: términos asociados a grupos, instituciones o comunidades.
+- Señales estructurales: presencia de preguntas, exclamaciones, hashtags y URLs.
+- Señales de propagación: número de reacciones, retweets y favoritos.
+
+Estas variables se normalizaron y combinaron de forma ponderada para obtener un índice interpretable por tweet.
+
+### 14.1 Comparación entre rumores y no rumores
+
+Los resultados muestran que los tweets etiquetados como `rumour` presentan valores medios superiores en varias señales lingüísticas relevantes:
+
+| Variable | Media en `rumour` | Media en `non-rumour` | Interpretación |
+|---|---:|---:|---|
+| `uncertainty_rate` | 0.0155 | 0.0032 | Mayor incertidumbre en rumores |
+| `urgency_rate` | 0.0285 | 0.0134 | Mayor urgencia informativa en rumores |
+| `emotional_violent_rate` | 0.0508 | 0.0299 | Mayor carga emocional/violenta en rumores |
+| `controversy_polarization_score` | 0.0100 | -0.0060 | Índice superior en rumores |
+
+Además, el test de Mann-Whitney muestra diferencias estadísticamente significativas para varias de estas variables, incluyendo el índice de controversia/polarización, con un `p-value` inferior a 0.05.
+
+Esto sugiere que los tweets rumorológicos no solo se diferencian por su contenido textual, sino también por patrones interpretables relacionados con incertidumbre, urgencia y carga emocional.
+
+### 14.2 Modelo interpretable con variables de controversia
+
+Se entrenó un modelo adicional de Logistic Regression utilizando únicamente las variables diseñadas en la extensión. Este modelo no pretende superar a los modelos textuales avanzados, sino evaluar si las señales interpretables tienen capacidad predictiva.
+
+El modelo obtuvo en test:
+
+| Modelo | Representación | Accuracy | Precision macro | Recall macro | F1 macro | F1 weighted |
+|---|---|---:|---:|---:|---:|---:|
+| Interpretable Logistic Regression | Polarization and controversy features | 0.7051 | 0.6924 | 0.7024 | 0.6942 | 0.7088 |
+
+El resultado muestra que las variables de controversia y polarización tienen capacidad predictiva moderada para distinguir rumores y no rumores. Aunque el rendimiento es inferior al de los modelos textuales completos, el modelo aporta interpretabilidad y permite identificar qué tipos de señales están asociadas a la rumorología.
+
+### 14.3 Clustering de perfiles conversacionales
+
+Como parte de la extensión, también se aplicó clustering sobre las variables lingüísticas y conversacionales para identificar perfiles de conversación diferenciados.
+
+El análisis encontró tres perfiles principales:
+
+| Cluster | Número de tweets | Tasa de rumores | Índice medio de polarización | Interpretación |
+|---|---:|---:|---:|---|
+| 0 | 3966 | 0.2403 | -0.0140 | Perfil mayoritario, baja tasa de rumor |
+| 1 | 1678 | 0.5691 | 0.2765 | Perfil más controvertido, urgente y emocional |
+| 2 | 781 | 0.6325 | -0.5230 | Perfil con alta tasa de rumor pero menor interacción/señales del índice |
+
+Este resultado es especialmente relevante porque muestra que los tweets pueden agruparse en perfiles conversacionales con tasas de rumor muy diferentes. El cluster 1 destaca por presentar un índice medio de controversia/polarización más elevado, mayor incertidumbre, mayor urgencia y mayor carga emocional. El cluster 2, aunque presenta una tasa de rumores alta, parece representar un tipo de rumor menos asociado a interacción o carga emocional elevada.
+
+### 14.4 Conclusión de la extensión
+
+La extensión complementa el proyecto básico al pasar de una clasificación supervisada de rumores a un análisis interpretable de las señales lingüísticas y conversacionales asociadas a la desinformación.
+
+Los principales resultados son:
+
+1. Los tweets rumorológicos presentan mayor incertidumbre, urgencia informativa y carga emocional que los no rumorológicos.
+2. El índice de controversia/polarización construido es significativamente mayor en rumores que en no rumores.
+3. Las variables diseñadas permiten entrenar un modelo interpretable con capacidad predictiva moderada.
+4. El clustering identifica perfiles conversacionales con tasas de rumor claramente diferenciadas.
+5. La extensión refuerza la relación entre desinformación y patrones conversacionales potencialmente asociados a polarización informativa.
+
+Por tanto, esta parte amplía el proyecto básico con una aproximación original, interpretable y conectada directamente con la hipótesis de partida sobre desinformación y polarización.
+
+## 15. Conclusiones
 
 Las principales conclusiones del proyecto son:
 
-1. El mejor modelo global fue Linear SVM con representación TF-IDF optimizada combinando n-gramas de palabras y caracteres.
+1. El mejor modelo global fue Linear SVM con representación TF-IDF optimizada combinando n-gramas de palabras y caracteres, con un F1 macro de `0.8715`.
 
-2. La representación TF-IDF resultó especialmente eficaz para tweets cortos, donde palabras concretas, hashtags y nombres de eventos tienen gran importancia discriminante.
+2. La representación TF-IDF resultó especialmente eficaz para tweets cortos, donde palabras concretas, hashtags, nombres de eventos y patrones de caracteres tienen gran importancia discriminante.
 
 3. Word2Vec con promedio simple obtuvo el rendimiento más bajo, aunque la ponderación mediante TF-IDF permitió mejorar considerablemente sus resultados.
 
-4. La red neuronal PyTorch basada en embeddings contextuales MPNet obtuvo un rendimiento muy alto y cercano al mejor modelo global.
+4. La red neuronal PyTorch basada en embeddings contextuales MPNet obtuvo un rendimiento muy alto y cercano al mejor modelo global, con un F1 macro de `0.8685`.
 
 5. El fine-tuning de DistilBERT produjo resultados competitivos, especialmente al incorporar weighted loss, pero no superó a TF-IDF ni a PyTorch + MPNet.
 
-6. Los resultados muestran que modelos más complejos no siempre superan a modelos clásicos bien optimizados, especialmente cuando el dataset contiene textos cortos y señales léxicas muy informativas.
+6. La extensión desarrollada permitió construir un índice interpretable de controversia/polarización conversacional. Este índice mostró valores medios superiores en tweets `rumour` que en tweets `non-rumour`.
 
-7. El proyecto demuestra la utilidad de comparar distintas representaciones vectoriales y enfoques de modelado para abordar problemas de detección de rumores y desinformación en redes sociales.
+7. Los tweets rumorológicos presentaron mayor incertidumbre, mayor urgencia informativa y mayor carga emocional/violenta que los no rumorológicos.
 
+8. El modelo interpretable basado únicamente en variables de controversia y polarización alcanzó un F1 macro de `0.6942`, demostrando que las señales diseñadas tienen capacidad predictiva moderada.
+
+9. El clustering de perfiles conversacionales identificó grupos con tasas de rumor claramente diferenciadas, desde un perfil mayoritario con baja tasa de rumor hasta perfiles con proporciones superiores al 50 %.
+
+10. En conjunto, el proyecto demuestra la utilidad de combinar modelos predictivos avanzados con análisis interpretables para estudiar la relación entre desinformación, rumores y posibles dinámicas de polarización informativa.
 ---
 
-## 15. Limitaciones
+## 16. Limitaciones
 
 El proyecto presenta algunas limitaciones:
 
@@ -612,7 +688,7 @@ El proyecto presenta algunas limitaciones:
 
 ---
 
-## 16. Posibles líneas futuras
+## 17. Posibles líneas futuras
 
 Como trabajo futuro se podrían explorar las siguientes mejoras:
 
@@ -628,9 +704,9 @@ Como trabajo futuro se podrían explorar las siguientes mejoras:
 
 ---
 
-## 17. Cómo reproducir el proyecto
+## 18. Cómo reproducir el proyecto
 
-### 17.1 Crear entorno virtual
+### 18.1 Crear entorno virtual
 
 En Windows:
 
@@ -645,14 +721,14 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 .venv\Scripts\activate
 ```
 
-### 17.2 Instalar dependencias
+### 18.2 Instalar dependencias
 
 ```powershell
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requerimientos.txt
 ```
 
-### 17.3 Ejecutar notebooks
+### 18.3 Ejecutar notebooks
 
 Los notebooks deben ejecutarse en el siguiente orden:
 
@@ -663,9 +739,10 @@ Los notebooks deben ejecutarse en el siguiente orden:
 04_pytorch_nn.ipynb
 05_transformer_finetuning.ipynb
 06_resultados_finales.ipynb
+07_extension_polarizacion.ipynb
 ```
 
-### 17.4 Archivos de salida
+### 18.4 Archivos de salida
 
 Las métricas se guardan en:
 

@@ -1,0 +1,6 @@
+resultado,rumour,non_rumour,interpretacion
+Índice medio de controversia/polarización,0.010008,-0.005976,Mayor en rumores
+Incertidumbre media,0.015457,0.003172,Mayor en rumores
+Urgencia media,0.028539,0.013433,Mayor en rumores
+Carga emocional/violenta media,0.050788,0.02989,Mayor en rumores
+Modelo interpretable,0.705058,0.694213,Accuracy / F1 macro en test
